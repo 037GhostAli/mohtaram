@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fa">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>پرسش سادات 😄</title>
+
+  <!-- ایمپورت فونت وزیر از گوگل -->
+  <link href="https://fonts.googleapis.com/css2?family=Vazir&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      font-family: 'Vazir', Tahoma, sans-serif !important;
+      box-sizing: border-box;
+    }
+    body {
+      direction: rtl;
+      background: #f3f5fa;
+      padding: 30px;
+    }
+    .card {
+      background: #fff;
+      max-width: 420px;
+      margin: 80px auto;
+      padding: 25px;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      text-align: center;
+    }
+    h1 {
+      font-size: 22px;
+      margin-bottom: 15px;
+    }
+    input[type="text"] {
+      width: 100%;
+      padding: 10px;
+      font-size: 16px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+    }
+    button {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: #4a76ff;
+      color: white;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    button:hover {
+      background-color: #345dff;
+    }
+    #result {
+      margin-top: 14px;
+      font-weight: bold;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>شغل محترم سادات چیست؟</h1>
+    <input id="answer" type="text" placeholder="جواب را بنویس..." autocomplete="off" />
+    <button id="checkBtn">بررسی کن</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function normalizePersian(str) {
+      if (!str) return "";
+      str = str.replace(/\u064A/g, '\u06CC'); // ی عربی به فارسی
+      str = str.replace(/[\s\u200C]+/g, '');
+      return str.toLowerCase();
+    }
+
+    function isAccepted(answer) {
+      const n = normalizePersian(answer);
+      const regex = /خایه\s*مال(ی)?|خایهمال(ی)?|خایمال(ی)?/iu;
+      if (regex.test(answer)) return true;
+      if (n === 'خایهمال' || n === 'خایمالی' || n === 'خایهمالی' || n === 'خایمال') return true;
+      return false;
+    }
+
+    const input = document.getElementById('answer');
+    const btn = document.getElementById('checkBtn');
+    const result = document.getElementById('result');
+
+    function showResult() {
+      const val = input.value || '';
+      result.textContent = isAccepted(val) ? 'کاملا درست ✅' : 'اشتباه ❌';
+    }
+
+    btn.addEventListener('click', showResult);
+    input.addEventListener('keydown', e => {
+      if (e.key === 'Enter') showResult();
+    });
+  </script>
+</body>
+</html>
